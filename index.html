@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RootFuel — Grow With Health</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+    <style>
+      :root {
+        --blue: #1a3fa8; --blue-dark: #122d7a; --blue-mid: #2451c7;
+        --blue-light: #dde8ff; --green: #6db33f; --green-dark: #4a8c27;
+        --green-light: #c8e8a0; --green-pale: #f0f8e6; --cream: #f7f9fc;
+        --white: #ffffff; --text: #0f1e40; --text-mid: #3a4d6b;
+        --text-muted: #7a8daa; --border: #e2e9f5;
+      }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      body { font-family:"Montserrat",sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+      nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; box-shadow:0 2px 16px rgba(26,63,168,0.1); border-bottom:1px solid var(--border); }
+      .nav-logo svg { height:54px; display:block; }
+      .nav-links { display:flex; gap:2rem; list-style:none; }
+      .nav-links a { color:var(--text-mid); text-decoration:none; font-size:0.82rem; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; transition:color 0.2s; }
+      .nav-links a:hover { color:var(--blue); }
+      .cart-btn { background:var(--blue); color:#fff; border:none; padding:9px 20px; border-radius:100px; font-family:"Montserrat",sans-serif; font-size:0.83rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; transition:background 0.2s,transform 0.15s; }
+      .cart-btn:hover { background:var(--blue-mid); transform:scale(1.03); }
+      .cart-count { background:var(--green); color:#fff; width:20px; height:20px; border-radius:50%; font-size:0.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+      .hero { min-height:100vh; background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,#1e5aaf 100%); display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; padding:70px 5% 0; position:relative; overflow:hidden; }
+      .hero::before { content:''; position:absolute; right:-100px; bottom:-100px; width:500px; height:500px; border-radius:50%; background:rgba(109,179,63,0.12); pointer-events:none; }
+      .hero::after { content:''; position:absolute; right:120px; top:80px; width:250px; height:250px; border-radius:50%; background:rgba(255,255,255,0.04); pointer-events:none; }
+      .hero-text { padding-right:3rem; }
+      .hero-tag { display:inline-block; background:rgba(109,179,63,0.2); color:#a8e06a; font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; padding:6px 16px; border-radius:100px; border:1px solid rgba(109,179,63,0.35); margin-bottom:1.25rem; }
+      .hero h1 { font-family:"Lora",serif; font-size:clamp(2.5rem,4.5vw,4rem); color:#fff; line-height:1.15; margin-bottom:1.25rem; }
+      .hero h1 em { font-style:italic; color:#a8e06a; }
+      .hero p { color:rgba(255,255,255,0.7); font-size:0.98rem; line-height:1.8; max-width:420px; margin-bottom:2.25rem; font-weight:400; }
+      .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; }
+      .btn-primary { background:var(--green); color:#fff; border:none; padding:13px 30px; border-radius:100px; font-family:"Montserrat",sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:background 0.2s,transform 0.15s; }
+      .btn-primary:hover { background:var(--green-dark); transform:translateY(-2px); }
+      .btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.35); padding:13px 30px; border-radius:100px; font-family:"Montserrat",sans-serif; font-size:0.88rem; font-weight:500; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; transition:border-color 0.2s,color 0.2s; }
+      .btn-outline:hover { border-color:#a8e06a; color:#a8e06a; }
+      .hero-stats { display:flex; gap:2.5rem; margin-top:3rem; }
+      .stat-num { font-family:"Lora",serif; font-size:2rem; color:#a8e06a; line-height:1; font-weight:600; }
+      .stat-label { font-size:0.7rem; color:rgba(255,255,255,0.5); margin-top:4px; text-transform:uppercase; letter-spacing:0.06em; font-weight:500; }
+      .hero-visual { display:flex; align-items:center; justify-content:center; }
+      .hero-card { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:2.5rem 2rem; text-align:center; backdrop-filter:blur(8px); max-width:300px; }
+      .hero-card-icon { font-size:6rem; display:block; margin-bottom:1rem; line-height:1; }
+      .hero-card h3 { font-family:"Lora",serif; color:#fff; font-size:1.3rem; margin-bottom:0.4rem; }
+      .hero-card p { color:rgba(255,255,255,0.55); font-size:0.85rem; }
+      section { padding:5.5rem 5%; }
+      .section-tag { display:inline-block; background:var(--blue-light); color:var(--blue); font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:6px 14px; border-radius:100px; border:1px solid rgba(26,63,168,0.15); margin-bottom:0.9rem; }
+      .section-title { font-family:"Lora",serif; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--text); margin-bottom:0.65rem; line-height:1.25; }
+      .section-sub { color:var(--text-muted); font-size:0.92rem; max-width:480px; line-height:1.75; font-weight:400; }
+      .section-header { margin-bottom:3rem; }
+      .collections-bg { background:#fff; }
+      .collection-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+      .tab-btn { background:var(--cream); border:1.5px solid var(--border); color:var(--text-mid); padding:8px 20px; border-radius:100px; font-family:"Montserrat",sans-serif; font-size:0.8rem; font-weight:500; cursor:pointer; transition:all 0.2s; }
+      .tab-btn.active,.tab-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+      .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.4rem; }
+      .product-card { background:#fff; border-radius:18px; overflow:hidden; transition:transform 0.25s,box-shadow 0.25s; box-shadow:0 2px 12px rgba(26,63,168,0.07); border:1px solid var(--border); }
+      .product-card:hover { transform:translateY(-6px); box-shadow:0 14px 40px rgba(26,63,168,0.14); }
+      .product-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:5rem; position:relative; overflow:hidden; }
+      .product-img img { width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; }
+      .product-img .ep { font-size:5rem; z-index:1; }
+      .product-badge { position:absolute; top:12px; left:12px; background:var(--blue); color:#fff; font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px; border-radius:100px; z-index:2; }
+      .product-badge.green { background:var(--green); }
+      .product-body { padding:1.1rem 1.2rem 1.4rem; }
+      .product-category { font-size:0.67rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:5px; }
+      .product-name { font-family:"Lora",serif; font-size:1.05rem; color:var(--text); margin-bottom:5px; line-height:1.35; }
+      .product-desc { font-size:0.78rem; color:var(--text-muted); line-height:1.65; margin-bottom:0.9rem; font-weight:400; }
+      .product-footer { display:flex; align-items:center; justify-content:space-between; }
+      .product-price { font-family:"Lora",serif; font-size:1.25rem; color:var(--green-dark); font-weight:600; }
+      .product-price span { font-family:"Montserrat",sans-serif; font-size:0.72rem; color:var(--text-muted); font-weight:400; margin-left:2px; }
+      .add-cart-btn { background:var(--blue); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s,transform 0.15s; flex-shrink:0; }
+      .add-cart-btn:hover { background:var(--blue-mid); transform:scale(1.12); }
+      .add-cart-btn.added { background:var(--green); }
+      .cart-overlay { display:none; position:fixed; inset:0; z-index:200; background:rgba(10,20,50,0.55); }
+      .cart-overlay.open { display:block; }
+      .cart-drawer { position:fixed; top:0; right:-420px; width:100%; max-width:420px; height:100vh; background:var(--cream); z-index:201; display:flex; flex-direction:column; transition:right 0.35s cubic-bezier(0.4,0,0.2,1); box-shadow:-8px 0 40px rgba(0,0,0,0.15); }
+      .cart-drawer.open { right:0; }
+      .cart-header { display:flex; align-items:center; justify-content:space-between; padding:1.4rem 1.5rem 1.2rem; border-bottom:1px solid var(--border); background:#fff; }
+      .cart-header h3 { font-family:"Lora",serif; font-size:1.35rem; color:var(--text); }
+      .close-cart { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-muted); width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background 0.15s; }
+      .close-cart:hover { background:var(--border); }
+      .cart-items { flex:1; overflow-y:auto; padding:1.2rem 1.5rem; }
+      .cart-empty { text-align:center; padding:4rem 1rem; color:var(--text-muted); }
+      .cart-empty .empty-icon { font-size:3.5rem; margin-bottom:1rem; display:block; }
+      .cart-empty p { font-size:0.9rem; line-height:1.65; }
+      .cart-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+      .cart-item-icon { width:50px; height:50px; background:var(--blue-light); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.7rem; flex-shrink:0; overflow:hidden; }
+      .cart-item-icon img { width:100%; height:100%; object-fit:cover; }
+      .cart-item-info { flex:1; }
+      .cart-item-name { font-family:"Lora",serif; font-size:0.93rem; margin-bottom:3px; color:var(--text); }
+      .cart-item-price { font-size:0.84rem; color:var(--green-dark); font-weight:600; }
+      .cart-item-qty { display:flex; align-items:center; gap:8px; margin-top:6px; }
+      .qty-btn { background:var(--border); border:none; width:24px; height:24px; border-radius:50%; cursor:pointer; font-size:0.9rem; display:flex; align-items:center; justify-content:center; transition:background 0.15s; }
+      .qty-btn:hover { background:var(--blue-light); }
+      .qty-num { font-size:0.85rem; font-weight:600; min-width:16px; text-align:center; }
+      .remove-btn { background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:1rem; padding:4px; transition:color 0.15s; }
+      .remove-btn:hover { color:#c0392b; }
+      .cart-footer { padding:1.2rem 1.5rem; border-top:1px solid var(--border); background:#fff; }
+      .cart-total { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; }
+      .cart-total-label { font-size:0.85rem; color:var(--text-muted); font-weight:500; }
+      .cart-total-price { font-family:"Lora",serif; font-size:1.5rem; color:var(--text); font-weight:600; }
+      .whatsapp-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:#25d366; color:#fff; border:none; padding:14px; border-radius:14px; font-family:"Montserrat",sans-serif; font-size:0.95rem; font-weight:600; cursor:pointer; text-decoration:none; transition:background 0.2s,transform 0.15s; }
+      .whatsapp-btn:hover { background:#1ebe5a; transform:translateY(-1px); }
+      .whatsapp-btn svg { width:22px; height:22px; fill:#fff; }
+      .cart-note { text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:9px; }
+      .why-bg { background:var(--green-pale); }
+      .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1.4rem; margin-top:3rem; }
+      .why-card { background:#fff; border-radius:18px; padding:1.8rem; border:1px solid var(--border); transition:transform 0.2s,box-shadow 0.2s; }
+      .why-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(26,63,168,0.1); }
+      .why-icon { font-size:2rem; margin-bottom:0.9rem; display:block; }
+      .why-card h4 { font-family:"Lora",serif; font-size:1.05rem; margin-bottom:0.45rem; color:var(--text); }
+      .why-card p { font-size:0.82rem; color:var(--text-muted); line-height:1.7; font-weight:400; }
+      .whatsapp-float { position:fixed; bottom:26px; right:26px; width:56px; height:56px; background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 18px rgba(37,211,102,0.45); z-index:99; transition:transform 0.2s; }
+      .whatsapp-float:hover { transform:scale(1.1); }
+      .whatsapp-float svg { width:28px; height:28px; fill:#fff; }
+
+      /* GET IN TOUCH */
+      .contact-section { background:var(--blue-dark); padding:80px 5%; text-align:center; }
+      .contact-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(26,63,168,0.3); border:1px solid rgba(26,63,168,0.5); padding:7px 18px; border-radius:100px; margin-bottom:24px; }
+      .contact-badge span { font-size:0.78rem; font-weight:600; color:#a8e06a; letter-spacing:0.06em; }
+      .contact-title { font-family:"Lora",serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:800; color:#fff; margin-bottom:14px; letter-spacing:-0.02em; }
+      .contact-title em { font-style:normal; color:#a8e06a; }
+      .contact-sub { font-size:0.95rem; color:rgba(255,255,255,0.5); max-width:520px; margin:0 auto 52px; line-height:1.7; }
+      .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; text-align:left; }
+      .contact-cards { display:flex; flex-direction:column; gap:14px; }
+      .contact-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:20px 24px; display:flex; align-items:center; gap:18px; transition:background 0.2s; }
+      .contact-card:hover { background:rgba(255,255,255,0.08); }
+      .contact-card-icon { width:44px; height:44px; background:rgba(26,63,168,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+      .contact-card-label { font-size:0.72rem; font-weight:600; color:#a8e06a; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px; }
+      .contact-card-value { font-size:0.92rem; color:rgba(255,255,255,0.85); font-weight:500; }
+      .wa-card { background:rgba(26,63,168,0.25); border:1px solid rgba(26,63,168,0.4); border-radius:20px; padding:44px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+      .wa-card-icon { width:72px; height:72px; background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:22px; flex-shrink:0; }
+      .wa-card h3 { font-family:"Lora",serif; font-size:1.5rem; font-weight:700; color:#fff; margin-bottom:12px; }
+      .wa-card p { font-size:0.88rem; color:rgba(255,255,255,0.5); line-height:1.7; margin-bottom:28px; max-width:320px; }
+      .wa-start-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:#25d366; color:#fff; text-decoration:none; padding:16px; border-radius:12px; font-size:0.95rem; font-weight:700; font-family:"Montserrat",sans-serif; transition:background 0.2s,transform 0.15s; }
+      .wa-start-btn:hover { background:#1ebe5a; transform:translateY(-1px); }
+      .wa-online { margin-top:14px; font-size:0.75rem; color:rgba(255,255,255,0.35); display:flex; align-items:center; gap:6px; }
+      .wa-dot { width:8px; height:8px; background:#a8e06a; border-radius:50%; display:inline-block; flex-shrink:0; }
+
+      /* NEW FOOTER */
+      .new-footer { background:#0d1a3a; padding:52px 5% 0; }
+      .new-footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.1); }
+      .nf-brand-logo { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+      .nf-brand-desc { font-size:0.83rem; color:rgba(255,255,255,0.35); line-height:1.75; max-width:240px; margin-bottom:20px; }
+      .nf-socials { display:flex; gap:10px; }
+      .nf-social { width:38px; height:38px; background:rgba(255,255,255,0.07); border-radius:10px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:background 0.2s; flex-shrink:0; }
+      .nf-social:hover { background:rgba(255,255,255,0.14); }
+      .nf-col h5 { font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.9); margin-bottom:18px; }
+      .nf-col ul { list-style:none; }
+      .nf-col ul li { margin-bottom:10px; }
+      .nf-col ul li a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.84rem; transition:color 0.2s; }
+      .nf-col ul li a:hover { color:#a8e06a; }
+      .nf-contact-list { display:flex; flex-direction:column; gap:12px; }
+      .nf-contact-row { display:flex; align-items:center; gap:10px; }
+      .nf-contact-row span { font-size:0.83rem; color:rgba(255,255,255,0.45); }
+      .new-footer-bottom { display:flex; align-items:center; justify-content:space-between; padding:20px 0; font-size:0.74rem; color:rgba(255,255,255,0.25); flex-wrap:wrap; gap:8px; border-top:1px solid rgba(255,255,255,0.08); }
+
+      @media(max-width:768px){
+        .hero{grid-template-columns:1fr;text-align:center;padding-top:90px;}
+        .hero-text{padding-right:0;}
+        .hero-cta{justify-content:center;}
+        .hero-visual{display:none;}
+        .nav-links{display:none;}
+        .products-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+        .product-img{height:150px;font-size:3.5rem;}
+        .product-body{padding:0.8rem 0.9rem 1rem;}
+        .product-name{font-size:0.9rem;}
+        .product-desc{font-size:0.72rem;margin-bottom:0.7rem;}
+        .product-price{font-size:1rem;}
+        .add-cart-btn{width:34px;height:34px;font-size:1.1rem;}
+        .contact-grid{grid-template-columns:1fr;}
+        .wa-card{padding:32px 24px;}
+        .new-footer-top{grid-template-columns:1fr 1fr;gap:24px;}
+      }
+      @media(max-width:1024px){
+        .new-footer-top{grid-template-columns:1fr 1fr;gap:32px;}
+      }
+      @media(max-width:520px){
+        .contact-section{padding:60px 5%;}
+        .contact-card{padding:16px;gap:14px;}
+        .contact-card-icon{width:38px;height:38px;}
+        .new-footer-top{grid-template-columns:1fr;gap:28px;}
+        .new-footer-bottom{flex-direction:column;align-items:flex-start;gap:6px;}
+        .contact-sub{margin-bottom:36px;}
+      }
+      @media(max-width:360px){
+        .products-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+        .product-img{height:130px;font-size:3rem;}
+        .product-body{padding:0.7rem 0.75rem 0.85rem;}
+      }
+
+</style>
+  </head>
+  <body>
+<nav>
+      <div class="nav-logo">
+        <img src="https://i.ibb.co/WN0fwC1s/ROOTFUEL-NEW-LOGO-2-removebg-preview.png" alt="RootFuel" style="height:65px;object-fit:contain;"/>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-tag">🌿 Landscaping & Garden Nursery</div>
+        <h1>Grow Your<br/><em>Green Dream</em></h1>
+        <p>Premium plants, landscaping solutions & garden essentials — curated for every space, from balconies to bungalows across India.</p>
+        <div class="hero-cta">
+          <a href="#collections" class="btn-primary">Shop Now →</a>
+          <a href="#why" class="btn-outline">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">500+</div><div class="stat-label">Plant Varieties</div></div>
+          <div><div class="stat-num">1200+</div><div class="stat-label">Happy Gardens</div></div>
+          <div><div class="stat-num">8 Yrs</div><div class="stat-label">Experience</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span class="hero-card-icon">🌳</span>
+          <h3>RootFuel Nursery</h3>
+          <p>Grow With Health</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="collections-bg">
+      <div class="section-header">
+        <div class="section-tag">🛍️ Shop</div>
+        <h2 class="section-title">Our Collections</h2>
+        <p class="section-sub">Hand-picked plants and garden essentials — healthy, thriving, and ready for your space.</p>
+      </div>
+      <div class="collection-tabs">
+        <button class="tab-btn active" onclick="filterProducts('all',this)">All Products</button>
+        <button class="tab-btn" onclick="filterProducts('indoor',this)">Indoor Plants</button>
+        <button class="tab-btn" onclick="filterProducts('outdoor',this)">Outdoor Plants</button>
+        <button class="tab-btn" onclick="filterProducts('succulents',this)">Succulents</button>
+        <button class="tab-btn" onclick="filterProducts('tools',this)">Garden Tools</button>
+        <button class="tab-btn" onclick="filterProducts('soil',this)">Soil &amp; Fertilizers</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section id="why" class="why-bg">
+      <div class="section-header">
+        <div class="section-tag">🌱 Why RootFuel</div>
+        <h2 class="section-title">Grown With Care</h2>
+        <p class="section-sub">We don't just sell plants — we help you build living spaces that breathe and thrive.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-icon">🌿</span><h4>Farm Fresh Plants</h4><p>Sourced from our own nurseries and trusted local growers for maximum health and longevity.</p></div>
+        <div class="why-card"><span class="why-icon">🚚</span><h4>Careful Delivery</h4><p>Every plant is packed with expert care and delivered safely right to your doorstep.</p></div>
+        <div class="why-card"><span class="why-icon">🎨</span><h4>Landscape Design</h4><p>Our in-house team creates custom landscape plans tailored to your space and vision.</p></div>
+        <div class="why-card"><span class="why-icon">💬</span><h4>Expert Guidance</h4><p>Get personalised plant care advice from our horticulture experts anytime on WhatsApp.</p></div>
+      </div>
+    </section>
+
+    <!-- GET IN TOUCH SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="contact-badge"><span>📍</span><span>Find Us</span></div>
+      <h2 class="contact-title">Get In <em>Touch</em></h2>
+      <p class="contact-sub">Have questions about plants or landscaping? We're here to help. Reach out through any channel below.</p>
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" fill="none" stroke="#7ba7e0" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Visit Our Nursery</div>
+              <div class="contact-card-value">RootFuel Nursery, Near ADB Hotel, 150ft Ring Road, Rajkot - 360028, Gujarat, India</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" fill="none" stroke="#7ba7e0" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Call Us</div>
+              <div class="contact-card-value">+91 8980908850</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" fill="none" stroke="#7ba7e0" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Working Hours</div>
+              <div class="contact-card-value">Mon–Sat: 8 AM – 7 PM &nbsp;|&nbsp; Sun: 9 AM – 5 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="wa-card">
+          <div class="wa-card-icon">
+            <svg width="38" height="38" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <h3>Chat with Us!</h3>
+          <p>Have questions about a specific plant? Need a landscaping quote? Chat with us directly on WhatsApp for instant responses.</p>
+          <a href="https://wa.me/918980908850" target="_blank" class="wa-start-btn">
+            <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Start a Conversation
+          </a>
+          <div class="wa-online"><span class="wa-dot"></span> Usually replies within minutes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="new-footer">
+      <div class="new-footer-top">
+        <div>
+          <div class="nf-brand-logo">
+            <img src="https://i.ibb.co/WN0fwC1s/ROOTFUEL-NEW-LOGO-2-removebg-preview.png" alt="RootFuel" style="height:42px;object-fit:contain;"/>
+          </div>
+          <p class="nf-brand-desc">Rooted in nature. Fueled by passion. Your trusted partner for plants, nursery supplies, and professional landscaping.</p>
+          <div class="nf-socials">
+            <a href="#" class="nf-social" aria-label="Instagram">
+              <svg width="16" height="16" fill="rgba(255,255,255,0.6)" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="nf-social" aria-label="Facebook">
+              <svg width="16" height="16" fill="rgba(255,255,255,0.6)" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/918980908850" target="_blank" class="nf-social" aria-label="WhatsApp">
+              <svg width="16" height="16" fill="rgba(255,255,255,0.6)" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="nf-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#why">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="nf-col">
+          <h5>Collections</h5>
+          <ul>
+            <li><a href="#collections">Indoor Plants</a></li>
+            <li><a href="#collections">Outdoor &amp; Garden</a></li>
+            <li><a href="#collections">Succulents &amp; Cacti</a></li>
+            <li><a href="#collections">Soil &amp; Fertilizers</a></li>
+            <li><a href="#why">Landscaping</a></li>
+          </ul>
+        </div>
+        <div class="nf-col">
+          <h5>Contact</h5>
+          <div class="nf-contact-list">
+            <div class="nf-contact-row">
+              <svg width="15" height="15" fill="none" stroke="#7ba7e0" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <span>+91 8980908850</span>
+            </div>
+            <div class="nf-contact-row">
+              <svg width="15" height="15" fill="#6db33f" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span>WhatsApp Order</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="new-footer-bottom">
+        <span>© 2024 RootFuel.in · All rights reserved.</span>
+        <span>Made with 🌿 for nature lovers</span>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/918980908850" target="_blank" class="whatsapp-float">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h3>Your Cart 🌿</h3>
+        <button class="close-cart" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty"><span class="empty-icon">🪴</span><p>Your cart is empty.<br/>Add some plants to get started!</p></div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total"><span class="cart-total-label">Total Amount</span><span class="cart-total-price" id="cartTotal">₹0</span></div>
+        <a class="whatsapp-btn" id="whatsappOrderBtn" href="#" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order on WhatsApp
+        </a>
+        <p class="cart-note">You'll be redirected to WhatsApp to confirm your order</p>
+      </div>
+    </div>
+
+    <script>
+      const WHATSAPP_NUMBER = "918980908850";
+      const catBg = {indoor:"#e8f5e9",outdoor:"#e3f2fd",succulents:"#fce4ec",tools:"#fff8e1",soil:"#efebe9"};
+      const products = [
+        {id:1,name:"Monstera Deliciosa",category:"indoor",emoji:"🌿",image:"",price:499,badge:"Bestseller",badgeClass:"",desc:"Iconic split-leaf tropical houseplant, air purifying."},
+        {id:2,name:"Snake Plant",category:"indoor",emoji:"🪴",image:"",price:349,badge:null,badgeClass:"",desc:"Low-maintenance, perfect for beginners. Purifies air."},
+        {id:3,name:"Peace Lily",category:"indoor",emoji:"⚘",image:"",price:399,badge:"Popular",badgeClass:"green",desc:"Beautiful white blooms, thrives in low-light corners."},
+        {id:4,name:"Areca Palm",category:"outdoor",emoji:"🌴",image:"",price:799,badge:null,badgeClass:"",desc:"Elegant tropical palm, great for gardens & patios."},
+        {id:5,name:"Bougainvillea",category:"outdoor",emoji:"🌸",image:"",price:299,badge:"Seasonal",badgeClass:"green",desc:"Vibrant climbing plant with stunning colourful bracts."},
+        {id:6,name:"Neem Tree Sapling",category:"outdoor",emoji:"🌳",image:"",price:199,badge:null,badgeClass:"",desc:"Hardy native tree, natural insect repellent properties."},
+        {id:7,name:"Echeveria Mix",category:"succulents",emoji:"🪷",image:"",price:249,badge:"New",badgeClass:"green",desc:"Rosette-shaped succulents in assorted pastel shades."},
+        {id:8,name:"Jade Plant",category:"succulents",emoji:"💚",image:"",price:299,badge:null,badgeClass:"",desc:"Symbol of prosperity, easy-care succulent for home."},
+        {id:9,name:"Aloe Vera",category:"succulents",emoji:"🌵",image:"",price:199,badge:"Popular",badgeClass:"green",desc:"Medicinal succulent, great for skincare and decor."},
+        {id:10,name:"Garden Trowel Set",category:"tools",emoji:"🔧",image:"",price:349,badge:null,badgeClass:"",desc:"Stainless steel 3-piece trowel set for every gardener."},
+        {id:11,name:"Watering Can (5L)",category:"tools",emoji:"🪣",image:"",price:449,badge:null,badgeClass:"",desc:"Rust-proof galvanised can with long spout for precision."},
+        {id:12,name:"Coco Peat Potting Mix",category:"soil",emoji:"🪹",image:"",price:299,badge:"Bestseller",badgeClass:"",desc:"Premium organic potting mix for healthy plant growth."},
+        {id:13,name:"Vermicompost Fertilizer",category:"soil",emoji:"🌱",image:"",price:249,badge:null,badgeClass:"",desc:"100% organic compost for lush green growth & blooms."},
+        {id:14,name:"Golden Pothos",category:"indoor",emoji:"🍃",image:"",price:279,badge:"Easy Care",badgeClass:"green",desc:"Trailing vine, nearly indestructible and gorgeous."},
+        {id:15,name:"Hibiscus Plant",category:"outdoor",emoji:"🌺",image:"",price:399,badge:null,badgeClass:"",desc:"Vibrant tropical blooms, ideal for garden borders."},
+        {id:16,name:"Haworthia Zebra",category:"succulents",emoji:"🦓",image:"",price:349,badge:"New",badgeClass:"green",desc:"Striking striped mini succulent, perfect for desks."},
+      ];
+      let cart = [];
+      function renderProducts(filter) {
+        const grid = document.getElementById("productsGrid");
+        const list = filter === "all" ? products : products.filter(p => p.category === filter);
+        grid.innerHTML = list.map(p => `
+          <div class="product-card">
+            <div class="product-img" style="background:${catBg[p.category]||'#f0f4ff'}">
+              ${p.badge ? `<div class="product-badge ${p.badgeClass||''}">${p.badge}</div>` : ""}
+              ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy"/>` : `<span class="ep">${p.emoji}</span>`}
+            </div>
+            <div class="product-body">
+              <div class="product-category">${p.category}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-desc">${p.desc}</div>
+              <div class="product-footer">
+                <div class="product-price">₹${p.price}<span>/ piece</span></div>
+                <button class="add-cart-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">+</button>
+              </div>
+            </div>
+          </div>`).join("");
+        updateBtns();
+      }
+      function filterProducts(cat, el) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        el.classList.add("active");
+        renderProducts(cat);
+      }
+      function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        const ex = cart.find(x => x.id === id);
+        if (ex) ex.qty++; else cart.push({...p, qty:1});
+        updateCart();
+        const btn = document.getElementById("btn-"+id);
+        if (btn) { btn.textContent = "✓"; btn.classList.add("added"); }
+      }
+      function removeFromCart(id) { cart = cart.filter(x => x.id !== id); updateCart(); updateBtns(); }
+      function changeQty(id, d) {
+        const item = cart.find(x => x.id === id);
+        if (!item) return;
+        item.qty += d;
+        if (item.qty <= 0) removeFromCart(id); else updateCart();
+      }
+      function updateBtns() {
+        products.forEach(p => {
+          const btn = document.getElementById("btn-"+p.id);
+          if (!btn) return;
+          if (cart.find(x => x.id === p.id)) { btn.textContent="✓"; btn.classList.add("added"); }
+          else { btn.textContent="+"; btn.classList.remove("added"); }
+        });
+      }
+      function updateCart() {
+        const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+        const count = cart.reduce((s,i) => s+i.qty, 0);
+        document.getElementById("cartCount").textContent = count;
+        const itemsEl = document.getElementById("cartItems");
+        const footerEl = document.getElementById("cartFooter");
+        if (cart.length === 0) {
+          itemsEl.innerHTML = `<div class="cart-empty"><span class="empty-icon">🪴</span><p>Your cart is empty.<br>Add some plants to get started!</p></div>`;
+          footerEl.style.display = "none";
+        } else {
+          itemsEl.innerHTML = cart.map(i => `
+            <div class="cart-item">
+              <div class="cart-item-icon">${i.image ? `<img src="${i.image}" alt="${i.name}"/>` : i.emoji}</div>
+              <div class="cart-item-info">
+                <div class="cart-item-name">${i.name}</div>
+                <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${i.price*i.qty}</div>
+                <div class="cart-item-qty">
+                  <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+                  <span class="qty-num">${i.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeFromCart(${i.id})">🗑</button>
+            </div>`).join("");
+          footerEl.style.display = "block";
+          document.getElementById("cartTotal").textContent = "₹"+total;
+          let msg = `Hello RootFuel! 🌿\n\nI'd like to place an order:\n\n`;
+          cart.forEach(i => { msg += `• ${i.name} × ${i.qty} = ₹${i.price*i.qty}\n`; });
+          msg += `\n*Total: ₹${total}*\n\nPlease confirm availability and delivery. Thank you!`;
+          document.getElementById("whatsappOrderBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+        updateBtns();
+      }
+      function openCart() { document.getElementById("cartDrawer").classList.add("open"); document.getElementById("cartOverlay").classList.add("open"); document.body.style.overflow="hidden"; }
+      function closeCart() { document.getElementById("cartDrawer").classList.remove("open"); document.getElementById("cartOverlay").classList.remove("open"); document.body.style.overflow=""; }
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener("click", e => {
+          const t = document.querySelector(a.getAttribute("href"));
+          if (t) { e.preventDefault(); t.scrollIntoView({behavior:"smooth"}); }
+        });
+      });
+      renderProducts("all");
+    </script>
+  <script>
+
+</script>
+</body>
+</html>
